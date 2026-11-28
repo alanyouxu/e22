@@ -538,20 +538,22 @@ public class LinkedTree {
 
 
     // @SuppressWarnings("unused")
-    private int deleteMin() {
+    private int deleteMin() { 
+        // case 1: null
         if (this.root == null) return -1;
 
         Node curr = this.root;
         Node next = this.root.left;
 
-        if (next == null) { // root is smallest
+        if (next == null) { // case 2: root has no left child so is smallest
             this.root = this.root.right; // delete root
             if (this.root != null) { // update parent if non-null
                 this.root.parent = null;
             }
             return curr.key;
         }
-
+        
+        // case 3: root has left child
         while (next.left != null) { 
             // run to smallest node (will be leftmost)
             // next will be smallest node and curr will be its parent
