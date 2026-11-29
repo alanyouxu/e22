@@ -480,10 +480,11 @@ public class Graph {
 
     private static boolean existsPathVertices(Vertex start, Vertex end) {
         /* Implement this method. */
-        start.done = true;
+        start.done = true; // mark as visited
+        if (end.done) return true; // exit early if it's already visited
         
         Edge e = start.edges;
-        while (e != null) {
+        while (e != null) { // perform DF Traversal
             Vertex w = e.end;
             if (!w.done) {
                 existsPathVertices(w, end);
@@ -491,7 +492,7 @@ public class Graph {
             e = e.next;
         }
 
-        return end.done;
+        return end.done; // return value if end has been visited
 
     }
     
@@ -510,23 +511,23 @@ public class Graph {
 		// System.out.println(start + ":");
         // g.depthFirstTrav(start);
 
-        // String[] cities = {
-        //     "Albany",
-        //     "Worcester",
-        //     "Boston",
-        //     "Providence",
-        //     "Portsmouth",
-        //     "Concord",
-        //     "Portland",
-        //     "NewYork"
-        // };
+        String[] cities = {
+            "Albany",
+            "Worcester",
+            "Boston",
+            "Providence",
+            "Portsmouth",
+            "Concord",
+            "Portland",
+            "NewYork"
+        };
 
 
         for (String start : cities) {
             for (String end : cities) {
-                System.out.println("Can we get from " + start + " to " + end + "?");
+                System.out.print("Can we get from " + start + " to " + end + "?: ");
                 System.out.println(g.existsPath(start, end));
-                System.out.println();
+                // System.out.println();
             }
         }
 
