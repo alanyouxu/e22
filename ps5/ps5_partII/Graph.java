@@ -464,6 +464,36 @@ public class Graph {
             edgeToAdd.end.done = true;
         }
     }
+
+    public boolean existsPath(String startID, String endID) {
+    // Get the Vertex objects for the two vertices.
+    Vertex start = this.getVertex(startID);
+    Vertex end = this.getVertex(endID);
+
+    if (start == null || end == null) {
+        return false;            // at least one vertex ID was not found
+    } else {
+        this.reinitVertices();   // reset "bookkeeping" fields in vertices
+        return existsPathVertices(start, end);
+    }
+}
+
+    private static boolean existsPathVertices(Vertex start, Vertex end) {
+        /* Implement this method. */
+        start.done = true;
+        
+        Edge e = start.edges;
+        while (e != null) {
+            Vertex w = e.end;
+            if (!w.done) {
+                existsPathVertices(w, end);
+            }
+            e = e.next;
+        }
+
+        return end.done;
+
+    }
     
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
@@ -474,11 +504,41 @@ public class Graph {
         g.initFromFile(fileName);
         
         System.out.print("starting point: ");
-        String start = in.nextLine();
+        // String start = in.nextLine();
         
-        System.out.print("depth-first traversal from ");
-		System.out.println(start + ":");
-        g.depthFirstTrav(start);
+        // System.out.print("depth-first traversal from ");
+		// System.out.println(start + ":");
+        // g.depthFirstTrav(start);
+
+        // String[] cities = {
+        //     "Albany",
+        //     "Worcester",
+        //     "Boston",
+        //     "Providence",
+        //     "Portsmouth",
+        //     "Concord",
+        //     "Portland",
+        //     "NewYork"
+        // };
+
+
+        for (String start : cities) {
+            for (String end : cities) {
+                System.out.println("Can we get from " + start + " to " + end + "?");
+                System.out.println(g.existsPath(start, end));
+                System.out.println();
+            }
+        }
+
+        // System.out.print("n starting point: ");
+        // String nstart = in.nextLine();
+        // System.out.print("n ending point: ");
+        // String nend = in.nextLine();
+
+        // System.out.print("Can we get from ");
+        // System.out.print(nstart + " to ");
+        // System.out.println(nend + "?");
+        // System.out.println(g.existsPath(nstart, nend));
         
         in.close();
     }
